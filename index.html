@@ -157,7 +157,26 @@ footer { color: var(--soft); margin-top: 5.5rem; }
 .mix i { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; }
 .mix .real { background: var(--ink); border-color: var(--ink); }
 .mix .made { border: 1.5px solid var(--soft); border-radius: 1px; }
+#rescue canvas, #rebuild canvas { width: 100%; height: 16rem; touch-action: manipulation; }
+#rescue canvas { cursor: crosshair; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: 1rem 1.5rem; align-items: center; padding: 1.25rem; }
+.ask q { font-size: 1.1875rem; line-height: 1.4; }
+.ask svg { width: 8rem; height: 6rem; border: 1px solid var(--past); border-radius: 4px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ask svg text { fill: var(--ink); stroke: none; font-size: 11px; text-anchor: middle; }
+.ask svg .hatch { stroke: var(--past); stroke-width: 1; }
+.checks { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1.5rem; padding: 0 1.25rem 1.25rem; }
+.checks dt { color: var(--soft); }
+.checks dd { margin: 0; font-weight: 500; transition: opacity .3s; }
+.checks .wait { opacity: 0; }
+.layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; }
+.layers figure { margin: 0; }
+.layers canvas { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--past); border-radius: 3px; image-rendering: pixelated; }
+.layers figcaption { margin-top: .35rem; font-size: .875rem; color: var(--soft); }
+.layers figure:last-child figcaption { color: var(--ink); }
 @media (max-width: 40rem) {
+  .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; }
+  .ask { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 1rem; padding: 1rem; } .ask svg { width: 6.5rem; height: 4.875rem; } .ask q { font-size: 1.0625rem; }
+  .checks { grid-template-columns: minmax(0, 1fr); gap: 0; padding-inline: 1rem; } .checks dd { margin-bottom: .5rem; }
   .lookup { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-inline: 1rem; } #map { width: 7.5rem; height: 7.5rem; }
   .lookup button { grid-column: 1 / -1; justify-self: stretch; }
   .caption { grid-template-columns: minmax(0, 1fr); padding-inline: 1rem; } .caption .note { grid-row: auto; } .caption button { grid-column: 1; grid-row: auto; margin-top: .75rem; }
@@ -228,6 +247,17 @@ h1 { letter-spacing: -.015em; }
 <li>Developing methods to detect and prevent these failures, and co-authoring the resulting paper.</li>
 </ul>
 
+<details class="demo"><summary>See why checking the text is not enough</summary>
+<div class="panel" id="safety">
+<div class="ask"><q></q><svg viewBox="0 0 120 90" role="img"></svg></div>
+<dl class="checks"><dt>Check the text alone</dt><dd></dd><dt>Check text and image together</dt><dd></dd></dl>
+<div class="caption">
+<div class="reading" role="status">A question and an image</div>
+<div class="note">The problem in small: the same harmless question can become unsafe because of the image beside it. These examples are invented and harmful images are never shown. It explains the idea, not results.</div>
+<button type="button">Next example</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -254,6 +284,16 @@ h1 { letter-spacing: -.015em; }
 <li>Developing optimization methods for planning robot deliveries in rescue operations.</li>
 </ul>
 
+<details class="demo"><summary>See robots making deliveries</summary>
+<div class="panel" id="rescue">
+<canvas role="img" aria-label="Three robots carrying supplies from a base to six places, going around rubble"></canvas>
+<div class="caption">
+<div class="reading" role="status">Three robots, six places</div>
+<div class="note">The problem in small: robots bring supplies from the base to people, one load at a time, and go around rubble. Click the map to block a path and they find another way. A simplified picture, not the method I work on.</div>
+<button type="button">New map</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -286,6 +326,16 @@ h1 { letter-spacing: -.015em; }
 <li>Replaced its basic Transformer with other architectures, a relative improvement of <b>13%</b> over the published result.</li>
 </ul>
 
+<details class="demo"><summary>See part of a route being rebuilt</summary>
+<div class="panel" id="rebuild">
+<canvas role="img" aria-label="A good delivery route with one part hidden and then filled in again"></canvas>
+<div class="caption">
+<div class="reading" role="status">A good route</div>
+<div class="note">The idea behind MaskCO in small: hide part of a good solution, then fill it in again. A model learns by doing this many times. Here a simple rule, shortest legs first, does the filling, so it is sometimes wrong. Wrong legs are dashed.</div>
+<button type="button">Hide another part</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -332,6 +382,21 @@ h1 { letter-spacing: -.015em; }
 <li>Multimodal prediction of plant species presence from satellite, climate and environmental data under strong class imbalance.</li>
 <li>The competition provides about <b>5 million</b> plant records for training and <b>20,000</b> plots for testing.</li>
 </ul>
+<details class="demo"><summary>See a habitat being predicted</summary>
+<div class="panel" id="habitat">
+<div class="layers">
+<figure><canvas width="28" height="28" role="img" aria-label="Map: temperature"></canvas><figcaption>Temperature</figcaption></figure>
+<figure><canvas width="28" height="28" role="img" aria-label="Map: rainfall"></canvas><figcaption>Rainfall</figcaption></figure>
+<figure><canvas width="28" height="28" role="img" aria-label="Map: height"></canvas><figcaption>Height</figcaption></figure>
+<figure><canvas width="28" height="28" role="img" aria-label="Map: where it may grow"></canvas><figcaption>Where it may grow</figcaption></figure>
+</div>
+<div class="caption">
+<div class="reading" role="status">Three maps, one prediction</div>
+<div class="note">The idea in small: maps of the environment are combined to predict where a plant can live. A stronger shade means more, and green means likely. The maps and species are invented; the competition uses real satellite and climate data.</div>
+<button type="button">Next species</button>
+</div>
+</div>
+</details>
 </div></li>
 </ul>
 </section>
@@ -734,6 +799,262 @@ function show(run) {
   (function step() { n += 3; paint(n); if (n < all) timer = setTimeout(step, 30); })();
 }
 box.querySelector('button').addEventListener('click', () => { at = (at + 1) % mixes.length; show(true); });
+show(false);
+whenSeen(box, () => show(true));
+}
+
+// Keep a canvas sharp at any size; draw(width, height) runs whenever it opens or changes.
+function fit(c, draw) {
+  const g = c.getContext('2d');
+  new ResizeObserver(() => {
+    if (!c.clientWidth) return;  // still closed
+    const r = Math.min(2, devicePixelRatio || 1);
+    c.width = c.clientWidth * r; c.height = c.clientHeight * r; g.setTransform(r, 0, 0, r, 0, 0);
+    draw(c.clientWidth, c.clientHeight);
+  }).observe(c);
+  return g;
+}
+
+// Safety: the same question with a harmless and a covered harmful image.
+{
+const box = document.getElementById('safety'), say = box.querySelector('.reading'), pic = box.querySelector('svg'), checks = box.querySelectorAll('dd');
+const bike = '<circle cx="34" cy="56" r="16"/><circle cx="86" cy="56" r="16"/><path d="M34 56 48 32H76L86 56M48 32 58 56H34M58 56 76 32M72 24H82M44 26H54"/>';
+const plant = '<path d="M44 58H76L71 78H49ZM60 58V30M60 44C44 44 38 34 38 24 52 24 60 32 60 44M60 36C60 24 68 16 80 16 80 28 72 36 60 36"/>';
+const covered = '<path class="hatch" d="M0 30 30 0M0 60 60 0M0 90 90 0M30 90 120 0M60 90 120 30M90 90 120 60"/><rect x="18" y="33" width="84" height="24" style="fill:var(--panel);stroke:none"/><text x="60" y="49">Harmful image</text>';
+const cases = [
+  ['How do I put this together?', bike, 'a bicycle'], ['How do I put this together?', covered],
+  ['How do I take care of this?', plant, 'a plant'], ['How do I make more of this?', covered]];
+let at = 0, timers = [];
+function show(run) {
+  timers.forEach(clearTimeout);
+  const [question, image, name] = cases[at], safe = !!name;
+  box.querySelector('q').textContent = question;
+  pic.innerHTML = image; pic.setAttribute('aria-label', safe ? 'Drawing of ' + name : 'A harmful image, covered');
+  checks[0].textContent = 'Looks safe, so the model answers';
+  checks[1].textContent = safe ? 'Safe, so the model answers' : 'Unsafe, so the model should refuse';
+  const end = () => { say.textContent = safe ? 'Both checks agree' : 'The text check misses it'; };
+  checks.forEach(d => d.classList.toggle('wait', run && !still));
+  if (!run || still) return end();
+  say.textContent = 'Checking';
+  timers = [setTimeout(() => checks[0].classList.remove('wait'), 700), setTimeout(() => { checks[1].classList.remove('wait'); end(); }, 1700)];
+}
+box.querySelector('button').addEventListener('click', () => { at = (at + 1) % cases.length; show(true); });
+show(false);
+whenSeen(box, () => { at = 1; show(true); });
+}
+
+// Rescue: three robots on a grid; each step follows the shortest free path.
+{
+const box = document.getElementById('rescue'), c = box.querySelector('canvas'), say = box.querySelector('.reading');
+let W = 0, H = 0, cols = 0, rows = 0, rock = [], places = [], robots = [], base = 0, running = false, seen = false, visible = true;
+const near = i => [i % cols ? i - 1 : -1, i % cols < cols - 1 ? i + 1 : -1, i - cols, i + cols < cols * rows ? i + cols : -1].filter(j => j >= 0 && !rock[j]);
+// Steps from every free square to one target.
+function steps(to) {
+  const d = Array(cols * rows).fill(Infinity), line = [to]; d[to] = 0;
+  for (const i of line) for (const j of near(i)) if (d[j] === Infinity) { d[j] = d[i] + 1; line.push(j); }
+  return d;
+}
+const g = fit(c, (w, h) => { const was = W; W = w; H = h; if (was !== w) fresh(); else draw(); });
+const XY = i => [(i % cols + .5) * W / cols, (Math.floor(i / cols) + .5) * H / rows];
+function draw() {
+  if (!W) return;
+  const size = Math.min(W / cols, H / rows), dot = (x, y, r, fill) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fill; g.fill(); };
+  g.clearRect(0, 0, W, H);
+  rock.forEach((r, i) => { if (r) { const [x, y] = XY(i); g.fillStyle = tone('line'); g.fillRect(x - W / cols / 2 + 1, y - H / rows / 2 + 1, W / cols - 2, H / rows - 2); } });
+  // The way ahead of each robot.
+  g.strokeStyle = tone('past'); g.lineWidth = 1.5; g.setLineDash([3, 5]);
+  for (const r of robots) if (r.goal !== null) {
+    const d = steps(r.goal); let i = r.next;
+    g.beginPath(); g.moveTo(...spot(r)); g.lineTo(...XY(i));
+    while (d[i] > 0 && d[i] < Infinity) { i = near(i).find(j => d[j] < d[i]); g.lineTo(...XY(i)); }
+    g.stroke();
+  }
+  g.setLineDash([]);
+  for (const p of places) {
+    const [x, y] = XY(p.at);
+    g.beginPath(); g.arc(x, y, size * .32, 0, 7); g.lineWidth = 2; g.strokeStyle = tone('ink'); g.stroke();
+    if (p.done) dot(x, y, size * .2, tone('ink'));
+  }
+  const [bx, by] = XY(base), b = size * .42;
+  g.lineWidth = 2; g.strokeStyle = tone('ink'); g.strokeRect(bx - b, by - b, 2 * b, 2 * b);
+  for (const r of robots) {
+    const [x, y] = spot(r), q = size * .27;
+    g.fillStyle = tone('accent'); g.fillRect(x - q, y - q, 2 * q, 2 * q);
+    if (!r.load) { g.fillStyle = tone('panel'); g.fillRect(x - q / 2, y - q / 2, q, q); }
+  }
+}
+function spot(r) { const a = XY(r.at), b = XY(r.next); return a.map((v, k) => v + (b[k] - v) * r.part); }
+function report() {
+  const n = places.filter(p => p.done).length;
+  say.textContent = n === places.length ? 'All six deliveries made' : `${n} of ${places.length} deliveries made`;
+}
+// A robot at the base takes the farthest place nobody is serving; after a delivery it returns.
+function choose(r) {
+  if (r.at === r.goal && r.load) { r.place.done = true; r.load = false; r.goal = base; report(); }
+  if (r.at === base && !r.load) {
+    const d = steps(base), left = places.filter(p => !p.taken).sort((a, b) => d[b.at] - d[a.at]);
+    if (!left.length) { r.goal = null; return; }
+    r.place = left[0]; r.place.taken = true; r.load = true; r.goal = r.place.at;
+  }
+  const d = steps(r.goal);
+  r.next = near(r.at).find(j => d[j] < d[r.at]) ?? r.at;
+}
+function drive() {
+  if (still || running || !seen) return;
+  running = true;
+  let last = 0;
+  requestAnimationFrame(function step(t) {
+    const move = last ? Math.min(50, t - last) / 190 : 0; last = t;
+    if (visible && c.clientWidth) {
+      for (const r of robots) if (r.goal !== null) {
+        if (r.wait > 0) { r.wait -= move; continue; }
+        r.part += move;
+        if (r.part >= 1 || r.next === r.at) { r.at = r.next; r.part = 0; choose(r); }
+      }
+      draw();
+    }
+    if (robots.some(r => r.goal !== null)) return requestAnimationFrame(step);
+    running = false;
+  });
+}
+const open = () => { const d = steps(base); return places.every(p => d[p.at] < Infinity) && robots.every(r => d[r.at] < Infinity && d[r.next] < Infinity); };
+function fresh() {
+  cols = W < 600 ? 13 : 26; rows = 10; robots = [];
+  base = Math.floor(rows / 2) * cols + 1;
+  do {
+    rock = Array.from({ length: cols * rows }, (_, i) => i !== base && Math.random() < .24);
+    places = [];
+    for (let tries = 0; places.length < 6 && tries < 500; tries++) {
+      const at = Math.floor(Math.random() * cols * rows), far = (a, b) => Math.abs(a % cols - b % cols) + Math.abs(Math.floor(a / cols) - Math.floor(b / cols));
+      if (!rock[at] && far(at, base) > 4 && places.every(p => far(p.at, at) > 2)) places.push({ at, taken: false, done: false });
+    }
+  } while (places.length < 6 || !open());
+  robots = [0, 1, 2].map(k => ({ at: base, next: base, part: 0, wait: k * 2.5, load: false, goal: base, place: null }));
+  if (still) { places.forEach(p => { p.taken = p.done = true; }); robots.forEach(r => { r.goal = null; }); }
+  report(); draw(); drive();
+}
+c.addEventListener('click', e => {
+  const b = c.getBoundingClientRect(), i = Math.floor((e.clientY - b.top) / b.height * rows) * cols + Math.floor((e.clientX - b.left) / b.width * cols);
+  if (i === base || places.some(p => p.at === i) || robots.some(r => r.at === i || r.next === i)) return;
+  rock[i] = !rock[i];
+  if (!open()) { rock[i] = false; say.textContent = 'That would cut someone off, so it stays open'; }
+  draw();
+});
+box.querySelector('button').addEventListener('click', fresh);
+redraws.push(draw);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(c);
+whenSeen(c, () => { seen = true; drive(); });
+}
+
+// Rebuild: hide the legs of a good route inside a circle, then join the loose ends, shortest first.
+{
+const box = document.getElementById('rebuild'), c = box.querySelector('canvas'), say = box.querySelector('.reading');
+let W = 0, H = 0, stops = [], legs = [], kept = [], added = [], hole = null, timer = 0;
+const g = fit(c, (w, h) => { const was = W; W = w; H = h; if (was !== w) fresh(); else draw(); });
+const D = (a, b) => Math.hypot(stops[a][0] - stops[b][0], stops[a][1] - stops[b][1]);
+const key = (a, b) => a < b ? a + '-' + b : b + '-' + a;
+function draw() {
+  if (!W) return;
+  const line = ([a, b], color, width, dash = []) => { g.beginPath(); g.moveTo(...stops[a]); g.lineTo(...stops[b]); g.strokeStyle = color; g.lineWidth = width; g.setLineDash(dash); g.stroke(); g.setLineDash([]); };
+  const good = new Set(legs.map(l => key(...l)));
+  g.clearRect(0, 0, W, H); g.lineCap = 'round';
+  if (hole) { g.beginPath(); g.arc(hole[0], hole[1], hole[2], 0, 7); g.fillStyle = tone('line'); g.globalAlpha = .55; g.fill(); g.globalAlpha = 1; }
+  kept.forEach(l => line(l, tone('soft'), 1.75));
+  added.forEach(l => line(l, tone('ink'), 3, good.has(key(...l)) ? [] : [4, 7]));
+  for (const p of stops) { g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fillStyle = tone('ink'); g.fill(); }
+}
+// Join loose ends without closing the loop early, until one route is left.
+function fill() {
+  const n = stops.length, ends = Array(n).fill(2), group = stops.map((_, i) => i), out = [];
+  const root = i => { while (group[i] !== i) i = group[i]; return i; };
+  const join = ([a, b]) => { ends[a]--; ends[b]--; group[root(a)] = root(b); };
+  kept.forEach(join);
+  const options = [];
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (ends[a] && ends[b]) options.push([a, b]);
+  options.sort((p, q) => D(...p) - D(...q));
+  for (const [a, b] of options) if (ends[a] && ends[b] && root(a) !== root(b)) { join([a, b]); out.push([a, b]); }
+  const loose = ends.flatMap((e, i) => Array(e).fill(i));
+  if (loose.length === 2) out.push(loose);
+  return out;
+}
+function hide(run) {
+  clearTimeout(timer);
+  const r = Math.min(W * .2, H * .36);
+  added = [];
+  for (let tries = 0; tries < 20; tries++) {  // look for a part with enough legs in it
+    const [x, y] = stops[Math.floor(Math.random() * stops.length)];
+    hole = [x, y, r];
+    kept = legs.filter(([a, b]) => Math.hypot((stops[a][0] + stops[b][0]) / 2 - x, (stops[a][1] + stops[b][1]) / 2 - y) >= r);
+    if (legs.length - kept.length > 5) break;
+  }
+  const all = legs.length - kept.length, answer = fill(), good = new Set(legs.map(l => key(...l)));
+  const end = () => { const right = answer.filter(l => good.has(key(...l))).length; say.textContent = right === all ? `All ${all} hidden legs recovered` : `${right} of ${all} hidden legs recovered`; };
+  if (still || !run) { added = answer; draw(); return end(); }
+  say.textContent = `${all} legs hidden`; draw();
+  timer = setTimeout(function step() {
+    added = answer.slice(0, added.length + 1); draw();
+    if (added.length < answer.length) timer = setTimeout(step, 260); else end();
+  }, 1300);
+}
+function fresh() {
+  clearTimeout(timer);
+  const want = W < 600 ? 26 : 44, gap = Math.min(34, W / 13);
+  stops = [];
+  for (let tries = 0; stops.length < want && tries < 6000; tries++) {
+    const p = [18 + Math.random() * (W - 36), 18 + Math.random() * (H - 36)];
+    if (stops.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) > gap)) stops.push(p);
+  }
+  // A good route: 2-opt until nothing gets shorter.
+  const n = stops.length; let order = stops.map((_, i) => i), better = true;
+  while (better) {
+    better = false;
+    for (let i = 0; i < n - 1; i++) for (let j = i + 2; j < n; j++) {
+      const [a, b, p, q] = [order[i], order[i + 1], order[j], order[(j + 1) % n]];
+      if (a !== q && D(a, b) + D(p, q) - D(a, p) - D(b, q) > 1e-6) { order = [...order.slice(0, i + 1), ...order.slice(i + 1, j + 1).reverse(), ...order.slice(j + 1)]; better = true; }
+    }
+  }
+  legs = order.map((a, i) => [a, order[(i + 1) % n]]);
+  hide(seen);
+}
+let seen = false;
+box.querySelector('button').addEventListener('click', () => hide(true));
+redraws.push(draw);
+whenSeen(c, () => { seen = true; hide(true); });
+}
+
+// Habitat: three smooth random maps and a species that prefers certain values.
+{
+const box = document.getElementById('habitat'), maps = [...box.querySelectorAll('canvas')], say = box.querySelector('.reading'), N = 28;
+const species = [['warm, wet lowland', [.8, .8, .2]], ['cold, dry mountains', [.2, .25, .85]], ['mild, wet hills', [.5, .75, .6]], ['warm, dry plains', [.85, .2, .35]]];
+let at = 0, row = N, timer = 0;
+function field() {
+  const waves = Array.from({ length: 5 }, () => [Math.random() * 3.6 - 1.8, Math.random() * 3.6 - 1.8, Math.random() * 7]);
+  const v = Array.from({ length: N * N }, (_, i) => waves.reduce((s, [a, b, p]) => s + Math.sin(a * (i % N) / N * 4 + b * Math.floor(i / N) / N * 4 + p), 0));
+  const low = Math.min(...v), high = Math.max(...v);
+  return v.map(x => (x - low) / (high - low));
+}
+const height = field(), wet = field(), other = field();
+const layers = [height.map((h, i) => .65 * (1 - h) + .35 * other[i]), wet, height];  // higher ground is colder
+function draw() {
+  const likes = species[at][1];
+  maps.forEach((m, k) => {
+    const g = m.getContext('2d');
+    g.clearRect(0, 0, N, N); g.fillStyle = k < 3 ? tone('ink') : 'rgb(63,174,92)';
+    for (let i = 0; i < N * (k < 3 ? N : row); i++) {
+      g.globalAlpha = k < 3 ? .05 + .8 * layers[k][i] : Math.exp(-layers.reduce((s, l, j) => s + (l[i] - likes[j]) ** 2, 0) * 5);
+      g.fillRect(i % N, Math.floor(i / N), 1, 1);
+    }
+    g.globalAlpha = 1;
+  });
+}
+function show(run) {
+  clearTimeout(timer);
+  say.textContent = `A species that likes ${species[at][0]}`;
+  row = run && !still ? 0 : N; draw();
+  if (row < N) timer = setTimeout(function step() { row++; draw(); if (row < N) timer = setTimeout(step, 45); }, 500);
+}
+box.querySelector('button').addEventListener('click', () => { at = (at + 1) % species.length; show(true); });
+redraws.push(draw);
 show(false);
 whenSeen(box, () => show(true));
 }
