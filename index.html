@@ -115,6 +115,16 @@ button:hover { border-color: var(--ink); }
 .table dt { color: var(--soft); }
 footer { color: var(--soft); margin-top: 5.5rem; }
 
+/* Wide screens: both columns stay together as one 82rem block in the middle, and the sidebar colour runs to the left edge. */
+@media screen and (min-width: 82rem) {
+  .page { grid-template-columns: calc((100% - 82rem) / 2 + 24.6rem) minmax(0, 1fr); }
+  .side { padding-left: calc(100% - 21.3rem); }
+  main { padding-inline: 4.1rem calc(100% - 53.3rem); }
+  .photo { right: calc((100% - 82rem) / 2 + 4.1rem); }
+}
+/* Large monitors: everything is a little bigger, so the block fills more of the screen. */
+@media screen and (min-width: 110rem) and (min-height: 50rem) { html { font-size: 112.5%; } }
+@media screen and (min-width: 135rem) and (min-height: 60rem) { html { font-size: 125%; } }
 @media (max-height: 46rem) and (min-width: 62.01rem) {
   .side { padding-block: 1.5rem; } .sections { margin-top: 1.25rem; } .sections a { padding: .3rem 0; } .links { padding-top: 1rem; }
 }
