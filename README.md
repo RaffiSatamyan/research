@@ -1,5 +1,5 @@
-# Raffi Satamyan, artificial intelligence specialist
+# Raffi Satamyan, research
 
-Live page: https://raffisatamyan.github.io/industry/
+Live page: https://raffisatamyan.github.io/research/
 
 This page is generated; edits here are overwritten.

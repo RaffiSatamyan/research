@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Raffi Satamyan, artificial intelligence specialist</title>
+<title>Raffi Satamyan, research</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Raffi Satamyan is an artificial intelligence specialist in Yerevan with experience in computer vision, optimization and protein modelling.">
-<link rel="canonical" href="https://raffisatamyan.github.io/industry/">
+<meta name="description" content="Research on vision-language model safety, neural combinatorial optimization and AI for biology, by Raffi Satamyan of Yerevan State University.">
+<link rel="canonical" href="https://raffisatamyan.github.io/research/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Raffi Satamyan, artificial intelligence specialist">
-<meta property="og:description" content="Raffi Satamyan is an artificial intelligence specialist in Yerevan with experience in computer vision, optimization and protein modelling.">
-<meta property="og:url" content="https://raffisatamyan.github.io/industry/">
-<meta property="og:image" content="https://raffisatamyan.github.io/industry/preview.jpg">
+<meta property="og:title" content="Raffi Satamyan, research">
+<meta property="og:description" content="Research on vision-language model safety, neural combinatorial optimization and AI for biology, by Raffi Satamyan of Yerevan State University.">
+<meta property="og:url" content="https://raffisatamyan.github.io/research/">
+<meta property="og:image" content="https://raffisatamyan.github.io/research/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Raffi Satamyan", "sameAs": ["https://github.com/RaffiSatamyan", "https://www.linkedin.com/in/raffisatamyan"], "url": "https://raffisatamyan.github.io/industry/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Raffi Satamyan", "sameAs": ["https://github.com/RaffiSatamyan", "https://www.linkedin.com/in/raffisatamyan"], "url": "https://raffisatamyan.github.io/research/"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0d0d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500&display=swap">
 <script>try { const saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.palette = saved; } catch {}</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -174,23 +174,10 @@ footer { color: var(--soft); margin-top: 5.5rem; }
   .mix { grid-template-columns: repeat(15, minmax(0, 1fr)); } .groups { gap: .3rem; }
 }
 
-.chart { margin-bottom: 3.5rem; }
-.chart li { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
-.chart a { padding: .4rem 0; font-size: .9375rem; text-decoration: none; color: var(--soft); }
-.chart a:hover { color: var(--ink); }
-.track { position: relative; height: .625rem; }
-.track i { position: absolute; inset-block: 0; background: var(--past); border-radius: 2px; }
-.track i.now { background: var(--accent); }
-/* The bars draw themselves, oldest job first, when the chart comes into view. */
-.track i { transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1) var(--wait); }
-.chart.waiting i { transform: scaleX(0); transition: none; }
-.years .track { height: 1.5rem; }
-.years .track span { position: absolute; font-size: .875rem; color: var(--soft); font-variant-numeric: tabular-nums; }
-
-@media (max-width: 40rem) {
-  .chart li { grid-template-columns: minmax(0, 1fr); gap: 0; } .chart li + li { margin-top: .4rem; }
-  .chart .years > :first-child { display: none; }
-}
+:root { --head: Literata, Georgia, serif; }
+h1 { letter-spacing: -.015em; }
+.paper { background: var(--panel); border-radius: 6px; padding: 1rem 1.25rem; margin-top: 1rem; color: var(--soft); }
+.paper cite { display: block; font: 500 1.0625rem/1.4 var(--head); color: var(--ink); margin-bottom: .35rem; }
 /* Printed or saved as PDF: black on white, no menu or animations. */
 @media print {
   :root:root { --ground: #fff; --panel: #fff; --ink: #000; --soft: #444; --line: #ccc; --past: #999; --accent: #333; --mark: #777; --side: #fff; --side-ink: #000; --side-soft: #444; --side-accent: #333; }
@@ -222,51 +209,179 @@ footer { color: var(--soft); margin-top: 5.5rem; }
 <header class="side">
 <div class="who">
 <h1>Raffi Satamyan</h1>
-<p class="role">Artificial intelligence specialist<br>Yerevan, Armenia</p>
+<p class="role">Machine learning research<br>Yerevan, Armenia</p>
 <ul class="links"><li><a href="https://www.linkedin.com/in/raffisatamyan">LinkedIn</a></li>
 <li><a href="https://github.com/RaffiSatamyan">GitHub</a></li>
 </ul>
 </div>
 <nav class="sections" aria-label="Page"><ul>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#applied">Applied research</a></li>
+<li><a href="#research">Research</a></li>
 <li><a href="#projects">Projects</a></li>
-<li><a href="#skills">Skills</a></li>
+<li><a href="#teaching">Teaching and service</a></li>
+<li><a href="#engineering">Engineering work</a></li>
+<li><a href="#skills">Methods and tools</a></li>
 <li><a href="#education">Education and awards</a></li>
 <li><a href="#certificates">Certificates</a></li>
 </ul></nav>
 </header>
 <main id="main">
 <section class="intro" aria-label="Introduction">
-<p>I have worked hands-on with machine learning for more than five years: computer vision, Transformer models for proteins, and neural solvers for resource allocation and routing.</p>
-<p>I am finishing a degree in Artificial Intelligence and Data Processing in Physics at Yerevan State University, and I teach machine learning to high-school students.</p>
+<p>I am a final-year student in Artificial Intelligence and Data Processing in Physics at Yerevan State University. I study how vision-language models fail on harmful images in collaboration with MBZUAI, and I develop Transformer-based methods for large optimization problems at CSIE.</p>
+<p>My aim is to build reliable multimodal AI for biology and medicine. I am also a machine learning researcher at YerevaNN, where I study how the quality of training data affects neural solvers.</p>
 </section>
-<section aria-labelledby="experience">
-<h2 id="experience">Experience</h2>
-<ul class="chart">
-<li><a href="#yerevann">YerevaNN</a>
-<div class="track"><i class="now" style="left:78.57%;width:21.43%;--wait:1099ms"></i></div></li>
-<li><a href="#atg">Advanced Technology Group</a>
-<div class="track"><i class="" style="left:50.0%;width:28.57%;--wait:700ms"></i></div></li>
-<li><a href="#mod">Ministry of Defence</a>
-<div class="track"><i class="" style="left:21.43%;width:28.57%;--wait:300ms"></i></div></li>
-<li><a href="#improvis">Improvis Team</a>
-<div class="track"><i class="" style="left:8.33%;width:14.29%;--wait:116ms"></i></div></li>
-<li><a href="#fast">FAST, teaching</a>
-<div class="track"><i class="now" style="left:52.38%;width:47.62%;--wait:733ms"></i></div></li>
-<li class="years" aria-hidden="true"><span></span><div class="track"><span style="left:0.0%">2020</span><span style="left:14.29%">2021</span><span style="left:28.57%">2022</span><span style="left:42.86%">2023</span><span style="left:57.14%">2024</span><span style="left:71.43%">2025</span><span style="left:85.71%">2026</span></div></li>
-</ul>
+<section aria-labelledby="research">
+<h2 id="research">Research</h2>
 <ul class="list">
-<li id="yerevann"><p class="when">Jul 2025 – present</p>
-<div class="what"><h3>Machine Learning Researcher</h3><p class="org">YerevaNN</p><ul class="points">
-<li>NECCO: a Transformer-based optimizer that handles problems <b>5× larger</b> than its training data and helps Gurobi solve up to <b>24% more</b> problems in the same time. Co-first author; led and contributed to a team of <b>3 students</b>.</li>
-<li>MaskCO: scaled this published neural solver from problem size 1,000 to <b>10,000</b>, built <b>1.2 million</b> training instances, and improved its results by <b>13%</b> with other architectures.</li>
-<li>Data quality: looking for a formula that links performance to batch size and to the amount and quality of training data.</li>
+<li id="vlm-safety"><p class="when">2026 – present</p>
+<div class="what"><h3>Multimodal safety evaluation for vision-language models</h3><p class="org">MBZUAI, with Zangir Iklassov</p><ul class="points">
+<li>Measuring how often <b>12 vision-language models</b> comply when a harmless text prompt is paired with a harmful image, exposing cross-modal safety failures.</li>
+<li>Developing methods to detect and prevent these failures, and co-authoring the resulting paper.</li>
 </ul>
 
 
 </div></li>
 
+<li id="routing"><p class="when">2026 – present</p>
+<div class="what"><h3>Large-scale neural optimization for routing</h3><p class="org">NYU Abu Dhabi and YerevaNN, with Areg Karapetyan and Hrant Khachatrian</p><ul class="points">
+<li>Co-authoring research on learning-based solvers for large travelling salesman (TSP) and capacitated vehicle routing (CVRP) problems, with a focus on speed and solution quality.</li>
+</ul>
+
+<details class="demo"><summary>See a delivery route being solved</summary>
+<div class="panel">
+<canvas id="route" role="img" aria-label="A delivery route through many stops, being shortened step by step"></canvas>
+<div class="caption">
+<div id="length" class="reading" role="status">Finding a route</div>
+<div class="note">The problem in small: a classic method, 2-opt, shortens a delivery route in your browser. My research studies solvers that learn to do this at large scale. Click the map to add a stop.</div>
+<button type="button" id="again">New stops</button>
+</div>
+</div>
+</details>
+
+</div></li>
+
+<li id="rescue-robots"><p class="when">2026 – present</p>
+<div class="what"><h3>Delivery optimization for robotic rescue operations</h3><p class="org">CSIE, with Areg Karapetyan and Astghik Hakobyan</p><ul class="points">
+<li>Developing optimization methods for planning robot deliveries in rescue operations.</li>
+</ul>
+
+
+</div></li>
+
+<li id="necco"><p class="when">2025 – present</p>
+<div class="what"><h3>NECCO: Transformer-based combinatorial optimization</h3><p class="org">CSIE, supervised by Areg Karapetyan and Hrant Khachatrian</p><ul class="points">
+<li>A Transformer-based optimizer for large-scale resource allocation with nonlinear constraints. It predicts how much to select from groups of similar variables, and a recovery step turns those predictions into a feasible solution.</li>
+<li>Led and contributed to a team of <b>3 students</b>, and developed the preprocessing and feasible-solution recovery methods, which generalize to instances with up to <b>10,000 variables</b>, <b>5× larger</b> than those seen in training.</li>
+<li>Combined with the Gurobi solver, NECCO solved up to <b>24% more</b> instances within the time limit.</li>
+</ul>
+
+<p class="paper"><cite>NECCO: Neural Combinatorial Optimizer for Large-scale Nonlinear Resource Allocation Problems</cite>Raffi Satamyan, Alex Arzanyan, Hrant Khachatrian, Areg Karapetyan<br>Manuscript under revision. The first two authors contributed equally.</p>
+<details class="demo"><summary>See a plan being fitted to a budget</summary>
+<div class="panel" id="allocation">
+<div class="groups" role="img" aria-label="Ten groups, each partly filled to show how much is taken from it"></div>
+<div class="budget" aria-hidden="true"><b></b></div>
+<div class="caption">
+<div class="reading" role="status">A plan and a budget</div>
+<div class="note">The idea in small: a model suggests how much to take from each group, then a recovery step trims the plan until it fits the budget, marked by the line. A simplified picture, not NECCO itself.</div>
+<button type="button">New plan</button>
+</div>
+</div>
+</details>
+
+</div></li>
+
+<li id="data-quality"><p class="when">Jul 2025 – present</p>
+<div class="what"><h3>Data quality in neural combinatorial optimization</h3><p class="org">YerevaNN</p><ul class="points">
+<li>Looking for a formula that describes how a model’s performance depends on the amount of good and poor-quality training data, on how poor that data is, and on the batch size.</li>
+<li>Scaled MaskCO, a published solver that learns by recovering masked parts of good solutions, from problem size 1,000 to <b>10,000</b>, with a new dataset of <b>1.2 million</b> instances.</li>
+<li>Replaced its basic Transformer with other architectures, a relative improvement of <b>13%</b> over the published result.</li>
+</ul>
+
+
+</div></li>
+
+</ul>
+</section>
+<section aria-labelledby="projects">
+<h2 id="projects">Projects</h2>
+<ul class="list">
+<li><p class="when"><a href="https://github.com/RaffiSatamyan/ProteinContactMap" aria-label="Code on GitHub: Protein contact map prediction with ESM-2 embeddings">Code on GitHub</a></p>
+<div class="what"><h3>Protein contact map prediction with ESM-2 embeddings</h3><ul class="points">
+<li>Predicting residue–residue contacts, pairs within <b>8 Å</b>, from protein language-model embeddings.</li>
+<li>Built <b>2 models</b>, a Transformer and a GRU, with weighted and focal losses against class imbalance.</li>
+</ul>
+<details class="demo"><summary>See the protein in 3D</summary>
+<div class="panel">
+<canvas id="fold" role="img" aria-label="Rotating three-dimensional backbone of the protein ubiquitin"></canvas>
+<div class="lookup">
+<canvas id="map" width="76" height="76" tabindex="0" role="img" aria-label="Distance map of ubiquitin. Arrow keys move the selected pair of residues." aria-describedby="pair"></canvas>
+<div><div id="pair" class="reading" aria-live="polite">Ubiquitin, 76 residues</div>
+<div class="note">The problem in small: a contact map shows which parts of a protein sit close together. Point at the map to find a pair in the structure, or drag the protein to turn it. Yellow means close. Drawn from <a href="https://www.rcsb.org/structure/1UBQ">PDB 1UBQ</a>.</div></div>
+<button type="button" id="pause">Stop turning</button>
+</div>
+</div>
+</details>
+</div></li>
+<li><p class="when"><a href="https://github.com/RaffiSatamyan/synthetic-data-cv-benchmark" aria-label="Code on GitHub: Synthetic data computer vision benchmark">Code on GitHub</a></p>
+<div class="what"><h3>Synthetic data computer vision benchmark</h3><ul class="points">
+<li>A reproducible benchmark of when synthetic images help vision models.</li>
+<li>Designed a grid of <b>252 training runs</b> comparing real data, augmentation and <b>2 image generators</b> at <b>7 data sizes</b>, with <b>3 seeds</b> each.</li>
+</ul>
+<details class="demo"><summary>See the image mixes</summary>
+<div class="panel" id="mixture">
+<div class="mix" role="img" aria-label="Real images shown as filled circles and synthetic images as empty squares"></div>
+<div class="caption">
+<div class="reading" role="status">Real and synthetic images</div>
+<div class="note">Five of the mixes the benchmark compares. Circles are real images, squares are generated ones. It shows the setup, not results.</div>
+<button type="button">Next mix</button>
+</div>
+</div>
+</details>
+</div></li>
+<li><p class="when"><a href="https://github.com/RaffiSatamyan/GeoLifeCLEF-2024-LifeCLEF-CVPR-FGVC-Kaggle-Competition-" aria-label="Notebook on GitHub: GeoLifeCLEF 2024: plant species distribution prediction">Notebook on GitHub</a></p>
+<div class="what"><h3>GeoLifeCLEF 2024: plant species distribution prediction</h3><ul class="points">
+<li>Multimodal prediction of plant species presence from satellite, climate and environmental data under strong class imbalance.</li>
+<li>The competition provides about <b>5 million</b> plant records for training and <b>20,000</b> plots for testing.</li>
+</ul>
+</div></li>
+</ul>
+</section>
+
+<section aria-labelledby="teaching">
+<h2 id="teaching">Teaching and service</h2>
+<ul class="list">
+<li id="fast"><p class="when">Sep 2023 – present</p>
+<div class="what"><h3>AI Educator</h3><p class="org">Foundation for Armenian Science and Technology (FAST)</p><ul class="points">
+<li>Have taught Python, machine learning and deep learning to students in grades 11 and 12 for more than <b>3 years</b>.</li>
+<li>Mentored <b>300+ students</b> and supervised <b>40+ AI projects</b>.</li>
+</ul>
+
+
+</div></li>
+
+<li id="ioai"><p class="when">2026 – present</p>
+<div class="what"><h3>AI Olympiad Mentor and Committee Member</h3><p class="org">Armenian National AI Olympiad and IOAI</p><ul class="points">
+<li>Help organize the national AI olympiad and Armenia’s participation in IOAI. Coach advanced students, whose results include olympiad medals and honorable mentions.</li>
+<li>Accompanied Armenia’s entrant to the final of FAIO 2026, an international AI olympiad in Almaty, Kazakhstan.</li>
+</ul>
+
+
+</div></li>
+
+<li id="sss"><p class="when">2023 – present</p>
+<div class="what"><h3>Member, Student Scientific Society</h3><p class="org">Yerevan State University</p><ul class="points">
+<li>Help organize seminars and webinars with leading professors and specialists, and hands-on experiments for students.</li>
+<li>Help run mock entrance exams for school students applying to the university.</li>
+<li>Support students with coursework and exam preparation, and with reading and translating papers from top conferences.</li>
+</ul>
+
+
+</div></li>
+
+</ul>
+</section>
+<section aria-labelledby="engineering">
+<h2 id="engineering">Engineering work</h2>
+<ul class="list">
 <li id="atg"><p class="when">Jul 2023 – Jun 2025</p>
 <div class="what"><h3>Machine Learning Engineer</h3><p class="org">Advanced Technology Group</p><ul class="points">
 <li>Built deep learning models with over <b>92% accuracy</b> in classifying the modulation of radio signals and about <b>90%</b> performance in multilingual language detection.</li>
@@ -295,144 +410,10 @@ footer { color: var(--soft); margin-top: 5.5rem; }
 
 </div></li>
 
-<li id="fast"><p class="when">Sep 2023 – present</p>
-<div class="what"><h3>AI Educator</h3><p class="org">Foundation for Armenian Science and Technology (FAST)</p><ul class="points">
-<li>Have taught Python, machine learning and deep learning to students in grades 11 and 12 for more than <b>3 years</b>.</li>
-<li>Mentored <b>300+ students</b> and supervised <b>40+ AI projects</b>.</li>
-</ul>
-
-
-</div></li>
-
-<li id="ioai"><p class="when">2026 – present</p>
-<div class="what"><h3>AI Olympiad Mentor and Committee Member</h3><p class="org">Armenian National AI Olympiad and IOAI</p><ul class="points">
-<li>Help organize the national AI olympiad and coach advanced students, whose results include olympiad medals and honorable mentions.</li>
-<li>Accompanied Armenia’s entrant to the final of FAIO 2026, an international AI olympiad in Almaty, Kazakhstan.</li>
-</ul>
-
-
-</div></li>
-
-<li id="sss"><p class="when">2023 – present</p>
-<div class="what"><h3>Member, Student Scientific Society</h3><p class="org">Yerevan State University</p><ul class="points">
-<li>Help organize seminars and webinars with leading professors and specialists, and hands-on experiments for students.</li>
-<li>Help run mock entrance exams for school students applying to the university.</li>
-<li>Support students with coursework and exam preparation, and with reading and translating papers from top conferences.</li>
-</ul>
-
-
-</div></li>
-
 </ul>
 </section>
-<section aria-labelledby="applied">
-<h2 id="applied">Applied research</h2>
-<ul class="list">
-<li><p class="when">2026 – present</p>
-<div class="what"><h3>Multimodal safety evaluation for vision-language models</h3><p class="org">MBZUAI</p><ul class="points">
-<li>Testing how often <b>12 vision-language models</b> comply with a harmless text prompt when the attached image is harmful.</li>
-<li>Developing ways to detect and prevent these failures.</li>
-</ul>
-
-
-</div></li>
-
-<li><p class="when">2026 – present</p>
-<div class="what"><h3>Large-scale neural optimization for routing</h3><p class="org">NYU Abu Dhabi and YerevaNN</p><ul class="points">
-<li>Working on learned solvers for large vehicle-routing problems, studying both their speed and the quality of the routes they find.</li>
-</ul>
-
-<details class="demo"><summary>See a delivery route being solved</summary>
-<div class="panel">
-<canvas id="route" role="img" aria-label="A delivery route through many stops, being shortened step by step"></canvas>
-<div class="caption">
-<div id="length" class="reading" role="status">Finding a route</div>
-<div class="note">The problem in small: a classic method, 2-opt, shortens a delivery route in your browser. My research studies solvers that learn to do this at large scale. Click the map to add a stop.</div>
-<button type="button" id="again">New stops</button>
-</div>
-</div>
-</details>
-
-</div></li>
-
-<li><p class="when">2026 – present</p>
-<div class="what"><h3>Delivery optimization for robotic rescue operations</h3><p class="org">CSIE</p><ul class="points">
-<li>Developing methods that plan deliveries by robots during rescue operations.</li>
-</ul>
-
-
-</div></li>
-
-<li><p class="when">2025 – present</p>
-<div class="what"><h3>NECCO: Transformer-based combinatorial optimization</h3><p class="org">CSIE</p><ul class="points">
-<li>Built a Transformer-based optimizer that allocates limited resources at large scale under nonlinear constraints; co-first author of the manuscript, now under revision.</li>
-<li>Developed the preprocessing and the step that recovers valid solutions, which generalize to problems with up to <b>10,000 variables</b>, <b>5× larger</b> than those used in training.</li>
-<li>Combined with Gurobi, a commercial solver, it solved up to <b>24% more</b> problems within the time limit.</li>
-</ul>
-
-<details class="demo"><summary>See a plan being fitted to a budget</summary>
-<div class="panel" id="allocation">
-<div class="groups" role="img" aria-label="Ten groups, each partly filled to show how much is taken from it"></div>
-<div class="budget" aria-hidden="true"><b></b></div>
-<div class="caption">
-<div class="reading" role="status">A plan and a budget</div>
-<div class="note">The idea in small: a model suggests how much to take from each group, then a recovery step trims the plan until it fits the budget, marked by the line. A simplified picture, not NECCO itself.</div>
-<button type="button">New plan</button>
-</div>
-</div>
-</details>
-
-</div></li>
-
-</ul>
-</section>
-<section aria-labelledby="projects">
-<h2 id="projects">Projects</h2>
-<ul class="list">
-<li><p class="when"><a href="https://github.com/RaffiSatamyan/ProteinContactMap" aria-label="Code on GitHub: Protein contact map prediction with ESM-2 embeddings">Code on GitHub</a></p>
-<div class="what"><h3>Protein contact map prediction with ESM-2 embeddings</h3><ul class="points">
-<li>A PyTorch project covering every step from raw protein structures to contact prediction.</li>
-<li>Built <b>2 models</b>, a Transformer and a GRU, with losses chosen for imbalanced data.</li>
-</ul>
-<details class="demo"><summary>See the protein in 3D</summary>
-<div class="panel">
-<canvas id="fold" role="img" aria-label="Rotating three-dimensional backbone of the protein ubiquitin"></canvas>
-<div class="lookup">
-<canvas id="map" width="76" height="76" tabindex="0" role="img" aria-label="Distance map of ubiquitin. Arrow keys move the selected pair of residues." aria-describedby="pair"></canvas>
-<div><div id="pair" class="reading" aria-live="polite">Ubiquitin, 76 residues</div>
-<div class="note">The problem in small: a contact map shows which parts of a protein sit close together. Point at the map to find a pair in the structure, or drag the protein to turn it. Yellow means close. Drawn from <a href="https://www.rcsb.org/structure/1UBQ">PDB 1UBQ</a>.</div></div>
-<button type="button" id="pause">Stop turning</button>
-</div>
-</div>
-</details>
-</div></li>
-<li><p class="when"><a href="https://github.com/RaffiSatamyan/synthetic-data-cv-benchmark" aria-label="Code on GitHub: Synthetic data computer vision benchmark">Code on GitHub</a></p>
-<div class="what"><h3>Synthetic data computer vision benchmark</h3><ul class="points">
-<li>A reproducible benchmark for finding out when synthetic images are worth adding to a vision dataset.</li>
-<li>Designed a grid of <b>252 training runs</b> comparing real data, augmentation and <b>2 image generators</b> at <b>7 dataset sizes</b>.</li>
-</ul>
-<details class="demo"><summary>See the image mixes</summary>
-<div class="panel" id="mixture">
-<div class="mix" role="img" aria-label="Real images shown as filled circles and synthetic images as empty squares"></div>
-<div class="caption">
-<div class="reading" role="status">Real and synthetic images</div>
-<div class="note">Five of the mixes the benchmark compares. Circles are real images, squares are generated ones. It shows the setup, not results.</div>
-<button type="button">Next mix</button>
-</div>
-</div>
-</details>
-</div></li>
-<li><p class="when"><a href="https://github.com/RaffiSatamyan/GeoLifeCLEF-2024-LifeCLEF-CVPR-FGVC-Kaggle-Competition-" aria-label="Notebook on GitHub: GeoLifeCLEF 2024: plant species distribution prediction">Notebook on GitHub</a></p>
-<div class="what"><h3>GeoLifeCLEF 2024: plant species distribution prediction</h3><ul class="points">
-<li>Predicting which plant species are present at a location by combining satellite, climate and environmental data.</li>
-<li>The competition provides about <b>5 million</b> plant records for training and <b>20,000</b> plots for testing.</li>
-</ul>
-</div></li>
-</ul>
-</section>
-
 <section aria-labelledby="skills">
-<h2 id="skills">Skills</h2>
+<h2 id="skills">Methods and tools</h2>
 <dl class="table">
 <div><dt>Programming and tools</dt><dd>Python, C++, SQL, PyTorch, TensorFlow, Keras, Hugging Face Transformers, scikit-learn, NumPy, SciPy, pandas, OpenCV, MLflow, Docker, Git</dd></div>
 <div><dt>Classical machine learning</dt><dd>linear and logistic regression, support vector machines, k-nearest neighbours, naive Bayes, decision trees, random forests, XGBoost, LightGBM, CatBoost, k-means, PCA, recommendation systems</dd></div>
@@ -767,14 +748,6 @@ show(false);
 whenSeen(box, () => show(true));
 }
 
-const chart = document.querySelector('.chart');
-if (!still) {
-  chart.classList.add('waiting');
-  new IntersectionObserver(([e], o) => {
-    if (e.isIntersecting) { chart.classList.remove('waiting'); o.disconnect(); }
-  }, { threshold: .4 }).observe(chart);
-  addEventListener('beforeprint', () => chart.classList.remove('waiting'));
-}
 
 // Mark the section being read in the menu.
 const items = [...document.querySelectorAll('.sections a')], strip = document.querySelector('.sections ul');
