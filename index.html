@@ -48,26 +48,30 @@ h1 { font-size: clamp(2.25rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: 
 h2 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -.015em; }
 h3 { font-size: 1.0625rem; line-height: 1.4; }
 
-.page { display: grid; grid-template-columns: minmax(20rem, 30%) minmax(0, 1fr); }
-.side { position: sticky; top: 0; align-self: start; min-height: 100vh; display: flex; flex-direction: column; padding: 3.5rem 2rem 3.5rem clamp(2rem, 4vw, 5rem);
-  --ink: var(--side-ink); --soft: var(--side-soft); --accent: var(--side-accent); --focus: var(--side-accent); background: var(--side); color: var(--ink); }
-.who { display: contents; }
-/* The photo sits at the right of the introduction, in line with the content's right edge. */
-.photo { position: absolute; z-index: 1; top: 3.75rem; right: max(clamp(2.5rem, 5vw, 5rem), (70% - 54rem) / 2); width: 10rem; height: 10rem; border-radius: 6px; }
+/* One centred column on every screen. --edge is the space beside it; coloured bands run across the full width. */
+.page { --width: 45.5rem; --edge: max(1.25rem, (100vw - var(--width)) / 2); position: relative; padding-inline: var(--edge); }
+.side { display: contents; --ink: var(--side-ink); --soft: var(--side-soft); --accent: var(--side-accent); --focus: var(--side-accent); color: var(--ink); }
+.who, .sections { margin-inline: calc(-1 * var(--edge)); background: var(--side); }
+.who { display: flow-root; padding: 1.5rem var(--edge) .75rem; }
+.who h1, .role { padding-right: 7.5rem; }
+.photo { position: absolute; z-index: 1; top: 3.5rem; right: var(--edge); width: 6.5rem; height: 6.5rem; border-radius: 6px; }
 .role { color: var(--soft); font-size: 1.125rem; line-height: 1.45; margin-top: .9rem; text-wrap: balance; }
-.sections { margin-top: 2.25rem; }
-.sections a { display: inline-block; padding: .55rem 0; color: var(--soft); text-decoration: none; }
+/* The section menu stays at the top of the screen and scrolls sideways when it does not fit. */
+.sections { position: sticky; top: 0; z-index: 2; margin-block: 0 2rem; }
+.sections ul { display: flex; gap: 1.5rem; overflow-x: auto; padding-inline: var(--edge); scrollbar-width: none; }
+.sections li { flex: none; }
+.sections a { display: inline-block; padding: .7rem 0; color: var(--soft); text-decoration: none; }
 .sections a:hover, .sections a[aria-current] { color: var(--ink); }
 .sections a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
-.links { order: 1; display: flex; gap: 1.5rem; margin-top: auto; padding-top: 2rem; }
+html { scroll-padding-top: 4.5rem; }
+.links { display: flex; gap: 1.5rem; margin-top: .75rem; }
 .links a { display: inline-block; padding: .55rem 0; }
 
-main { padding: 3.5rem max(clamp(2.5rem, 5vw, 5rem), (100% - 54rem) / 2) 5rem; }
-main > section { margin-top: 5.5rem; }
+main { padding: 0 0 3rem; }
+main > section { margin-top: 4rem; }
 main > section:first-child { margin-top: 0; }
 main h2 { margin-bottom: 1.75rem; }
 .intro > p { font-size: 1.1875rem; line-height: 1.6; max-width: 42rem; }
-.intro { padding-right: 12.5rem; min-height: 10.5rem; }
 .intro > p + p { margin-top: 1rem; color: var(--soft); }
 
 .list > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
@@ -88,13 +92,12 @@ details p { color: var(--soft); } details b { color: var(--ink); font-weight: 50
 .what h3 + .points { margin-top: .5rem; }
 .points b { font-weight: 600; }
 /* Theme button, top right. */
-.page { position: relative; }
-.theme { position: absolute; z-index: 4; top: .5rem; right: .75rem; margin: 0; font-size: .875rem; }
-.theme summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .5rem; color: var(--soft); list-style: none; }
+.theme { position: absolute; z-index: 4; top: .5rem; right: .5rem; margin: 0; font-size: .875rem; }
+.theme summary { display: flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; padding: 0; list-style: none; }
+.theme summary span { position: absolute; opacity: 0; }
 .theme summary::-webkit-details-marker { display: none; }
-.theme summary:hover, .theme[open] summary { color: var(--ink); }
 .theme i { flex: none; width: 1.125rem; height: 1.125rem; border-radius: 50%; border: 1px solid #8a8a8a; }
-.theme summary i { background: linear-gradient(90deg, var(--side) 50%, var(--accent) 50%); }
+.theme summary i { background: linear-gradient(90deg, var(--side) 50%, var(--side-accent) 50%); }
 .theme fieldset { position: absolute; right: 0; top: 100%; width: max-content; margin: 0; padding: .35rem; border: 1px solid var(--past); border-radius: 8px; background: var(--panel); }
 .theme label { position: relative; display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 1rem 0 .7rem; border-radius: 5px; color: var(--soft); cursor: pointer; }
 .theme label:hover { color: var(--ink); }
@@ -115,40 +118,17 @@ button:hover { border-color: var(--ink); }
 .table dt { color: var(--soft); }
 footer { color: var(--soft); margin-top: 5.5rem; }
 
-/* Wide screens: both columns stay together as one 82rem block in the middle, and the sidebar colour runs to the left edge. */
-@media screen and (min-width: 82rem) {
-  .page { grid-template-columns: calc((100% - 82rem) / 2 + 24.6rem) minmax(0, 1fr); }
-  .side { padding-left: calc(100% - 21.3rem); }
-  main { padding-inline: 4.1rem calc(100% - 53.3rem); }
-  .photo { right: calc((100% - 82rem) / 2 + 4.1rem); }
+/* Larger windows: a wider column and photo. Large monitors: everything is a little bigger. */
+@media screen and (min-width: 62rem) {
+  .page { --width: 52rem; }
+  .who { padding-top: 3rem; }
+  .who h1, .role { padding-right: 10rem; }
+  .photo { top: 3.25rem; width: 8.5rem; height: 8.5rem; }
+  .sections ul { gap: 2rem; }
+  main > section { margin-top: 5rem; }
 }
-/* Large monitors: everything is a little bigger, so the block fills more of the screen. */
 @media screen and (min-width: 110rem) and (min-height: 50rem) { html { font-size: 112.5%; } }
 @media screen and (min-width: 135rem) and (min-height: 60rem) { html { font-size: 125%; } }
-@media (max-height: 46rem) and (min-width: 62.01rem) {
-  .side { padding-block: 1.5rem; } .sections { margin-top: 1.25rem; } .sections a { padding: .3rem 0; } .links { padding-top: 1rem; }
-}
-@media (max-width: 62rem) {
-  .page { --edge: max(1.25rem, 50vw - 22.75rem); display: block; padding-inline: var(--edge); }
-  .side { display: contents; }
-  .who, .sections { margin-inline: calc(-1 * var(--edge)); background: var(--side); }
-  .who { display: flow-root; padding: 1.5rem var(--edge) .75rem; }
-  .photo { z-index: 1; top: 3.5rem; right: var(--edge); width: 6.5rem; height: 6.5rem; }
-  .who h1, .role { padding-right: 7.5rem; }
-  .intro { padding-right: 0; min-height: 0; }
-  .theme { top: .5rem; right: .5rem; }
-  .theme summary { justify-content: center; width: 44px; padding: 0; } .theme summary span { position: absolute; opacity: 0; }
-  .theme summary, .theme summary:hover, .theme[open] summary { color: var(--side-ink); } .theme summary i { background: linear-gradient(90deg, var(--side) 50%, var(--side-accent) 50%); }
-  .links { margin-top: .75rem; padding-top: 0; }
-  /* The section menu stays at the top of the screen and scrolls sideways. */
-  .sections { position: sticky; top: 0; z-index: 2; margin-block: 0 2rem; }
-  .sections ul { display: flex; gap: 1.5rem; overflow-x: auto; padding-inline: var(--edge); scrollbar-width: none; }
-  .sections li { flex: none; }
-  .sections a { padding: .7rem 0; }
-  html { scroll-padding-top: 4.5rem; }
-  main { padding: 0 0 3rem; }
-  main > section { margin-top: 4rem; }
-}
 @media (max-width: 40rem) {
   .intro > p { font-size: 1.0625rem; }
   .list > li, .table > div { grid-template-columns: minmax(0, 1fr); }
@@ -192,9 +172,9 @@ h1 { letter-spacing: -.015em; }
 @media print {
   :root:root { --ground: #fff; --panel: #fff; --ink: #000; --soft: #444; --line: #ccc; --past: #999; --accent: #333; --mark: #777; --side: #fff; --side-ink: #000; --side-soft: #444; --side-accent: #333; }
   body { color-scheme: light; font-size: 10.5pt; }
-  .page { display: block; padding: 0; } .side { display: block; position: static; min-height: 0; padding: 0 0 1rem; }
+  .page { padding: 0; } .side { display: block; padding: 0 0 1rem; }
   .who { display: block; margin: 0; padding: 0; }
-  .photo { position: static; float: right; width: 7rem; height: 7rem; } .intro { padding: 0; min-height: 0; } .links { margin: 0; padding: .5rem 0 0; }
+  .photo { position: static; float: right; width: 7rem; height: 7rem; } .links { margin: 0; padding: .5rem 0 0; }
   .sections, .demo, .theme, .skip { display: none !important; }
   main { padding: 0; } main > section { margin-top: 1.75rem; } main h2 { margin-bottom: .5rem; break-after: avoid; }
   .list > li, .table > div { grid-template-columns: 9.5rem minmax(0, 1fr); padding-block: .7rem; break-inside: avoid; }
@@ -227,10 +207,10 @@ h1 { letter-spacing: -.015em; }
 <nav class="sections" aria-label="Page"><ul>
 <li><a href="#research">Research</a></li>
 <li><a href="#projects">Projects</a></li>
-<li><a href="#teaching">Teaching and service</a></li>
-<li><a href="#engineering">Engineering work</a></li>
-<li><a href="#skills">Methods and tools</a></li>
-<li><a href="#education">Education and awards</a></li>
+<li><a href="#teaching">Teaching</a></li>
+<li><a href="#engineering">Engineering</a></li>
+<li><a href="#skills">Methods</a></li>
+<li><a href="#education">Education</a></li>
 <li><a href="#certificates">Certificates</a></li>
 </ul></nav>
 </header>
