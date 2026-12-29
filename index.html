@@ -157,8 +157,14 @@ footer { color: var(--soft); margin-top: 5.5rem; }
 .mix i { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; }
 .mix .real { background: var(--ink); border-color: var(--ink); }
 .mix .made { border: 1.5px solid var(--soft); border-radius: 1px; }
-#rescue canvas, #rebuild canvas { width: 100%; height: 16rem; touch-action: manipulation; }
-#rescue canvas { cursor: crosshair; }
+#rescue canvas, #rebuild canvas, #detect canvas, #chain canvas, #learn canvas { width: 100%; height: 16rem; touch-action: manipulation; }
+#rescue canvas, #learn canvas { cursor: crosshair; }
+.signal { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: 1.25rem; }
+.signal canvas { width: 13rem; height: 13rem; border: 1px solid var(--past); border-radius: 3px; }
+.signal dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem 1rem; align-items: center; margin: 0; }
+.signal dt { color: var(--soft); }
+.signal dd { height: .625rem; margin: 0; background: var(--line); border-radius: 2px; }
+.signal dd i { display: block; width: 0; height: 100%; background: var(--accent); border-radius: 2px; }
 .ask { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; gap: 1rem 1.5rem; align-items: center; padding: 1.25rem; }
 .ask q { font-size: 1.1875rem; line-height: 1.4; }
 .ask svg { width: 8rem; height: 6rem; border: 1px solid var(--past); border-radius: 4px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -174,6 +180,7 @@ footer { color: var(--soft); margin-top: 5.5rem; }
 .layers figcaption { margin-top: .35rem; font-size: .875rem; color: var(--soft); }
 .layers figure:last-child figcaption { color: var(--ink); }
 @media (max-width: 40rem) {
+  .signal { grid-template-columns: minmax(0, 1fr); padding: 1rem; } .signal canvas { justify-self: center; }
   .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; }
   .ask { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 1rem; padding: 1rem; } .ask svg { width: 6.5rem; height: 4.875rem; } .ask q { font-size: 1.0625rem; }
   .checks { grid-template-columns: minmax(0, 1fr); gap: 0; padding-inline: 1rem; } .checks dd { margin-bottom: .5rem; }
@@ -410,6 +417,16 @@ h1 { letter-spacing: -.015em; }
 <li>Mentored <b>300+ students</b> and supervised <b>40+ AI projects</b>.</li>
 </ul>
 
+<details class="demo"><summary>See a model learning</summary>
+<div class="panel" id="learn">
+<canvas role="img" aria-label="Two groups of points and the border a small neural network learns between them"></canvas>
+<div class="caption">
+<div class="reading" role="status">Two groups of points</div>
+<div class="note">An example of what students meet in class: a small neural network learns to separate filled points from empty ones, live in your browser. Click to add a filled point and watch the border move.</div>
+<button type="button">New data</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -444,6 +461,17 @@ h1 { letter-spacing: -.015em; }
 <li>Built retrieval-augmented generation (RAG) systems that run locally.</li>
 </ul>
 
+<details class="demo"><summary>See a radio signal being recognised</summary>
+<div class="panel" id="radio">
+<div class="signal"><canvas role="img" aria-label="Received signal points scattered around the pattern of their modulation"></canvas>
+<dl><dt>BPSK</dt><dd><i></i></dd><dt>QPSK</dt><dd><i></i></dd><dt>8-PSK</dt><dd><i></i></dd><dt>16-QAM</dt><dd><i></i></dd></dl></div>
+<div class="caption">
+<div class="reading" role="status">A noisy signal</div>
+<div class="note">The problem in small: every kind of radio modulation leaves its own pattern of points, blurred by noise. The bars show which kind fits best so far. A textbook formula does the guessing here; my models learned it from data.</div>
+<button type="button">Next signal</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -453,6 +481,16 @@ h1 { letter-spacing: -.015em; }
 <li>Optimized models to run on limited resources, reducing processing time by <b>30%</b>.</li>
 </ul>
 
+<details class="demo"><summary>See objects being detected</summary>
+<div class="panel" id="detect">
+<canvas role="img" aria-label="Simple shapes with many overlapping boxes, reduced to one box for each shape"></canvas>
+<div class="caption">
+<div class="reading" role="status">Many guesses</div>
+<div class="note">The idea in small: a detector suggests many overlapping boxes, then only the best one for each object is kept. The shapes and guesses are invented; this last step is the standard method.</div>
+<button type="button">New scene</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -462,6 +500,16 @@ h1 { letter-spacing: -.015em; }
 <li>Analyzed more than <b>10,000</b> protein sequences and cut prediction time by <b>35%</b> with a better model design.</li>
 </ul>
 
+<details class="demo"><summary>See a protein chain fold</summary>
+<div class="panel" id="chain">
+<canvas role="img" aria-label="A straight protein chain folding into its three-dimensional shape"></canvas>
+<div class="caption">
+<div class="reading" role="status">A chain of 76 amino acids</div>
+<div class="note">The problem in small: a protein is a long chain, and the order of its parts decides the shape it folds into. The final shape is the measured one, <a href="https://www.rcsb.org/structure/1UBQ">PDB 1UBQ</a>. The path to it is simplified, and it is not a prediction by my models.</div>
+<button type="button">Fold again</button>
+</div>
+</div>
+</details>
 
 </div></li>
 
@@ -525,6 +573,7 @@ h1 { letter-spacing: -.015em; }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tone = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
 const redraws = [];
+const protein = {"names": ["Met", "Gln", "Ile", "Phe", "Val", "Lys", "Thr", "Leu", "Thr", "Gly", "Lys", "Thr", "Ile", "Thr", "Leu", "Glu", "Val", "Glu", "Pro", "Ser", "Asp", "Thr", "Ile", "Glu", "Asn", "Val", "Lys", "Ala", "Lys", "Ile", "Gln", "Asp", "Lys", "Glu", "Gly", "Ile", "Pro", "Pro", "Asp", "Gln", "Gln", "Arg", "Leu", "Ile", "Phe", "Ala", "Gly", "Lys", "Gln", "Leu", "Glu", "Asp", "Gly", "Arg", "Thr", "Leu", "Ser", "Asp", "Tyr", "Asn", "Ile", "Gln", "Lys", "Glu", "Ser", "Thr", "Leu", "His", "Leu", "Val", "Leu", "Arg", "Leu", "Arg", "Gly", "Gly"], "source": "RCSB PDB entry 1UBQ, alpha carbons, centred", "xyz": [[-4.2, -3.6, -12.7], [-3.6, 0.0, -11.6], [-4.2, 1.0, -8.0], [-3.7, 4.4, -6.3], [-1.8, 5.0, -3.0], [-2.8, 8.3, -1.4], [-0.2, 9.6, 1.1], [-0.8, 12.2, 4.0], [1.0, 14.9, 2.0], [-1.5, 15.0, -0.8], [0.7, 13.0, -3.2], [-0.9, 10.0, -4.9], [1.3, 7.3, -6.3], [0.1, 4.9, -9.0], [1.2, 1.3, -8.9], [0.8, -1.7, -11.2], [-0.2, -4.8, -9.3], [-2.0, -8.1, -9.5], [-4.6, -9.2, -7.0], [-2.4, -12.2, -6.3], [0.4, -9.9, -5.0], [1.0, -9.9, -1.2], [0.8, -6.8, 0.9], [4.6, -7.3, 1.6], [5.1, -7.1, -2.2], [3.1, -3.9, -2.5], [5.2, -2.3, 0.2], [8.4, -3.2, -1.6], [7.0, -1.6, -4.8], [6.3, 1.6, -2.9], [9.8, 1.5, -1.4], [11.3, 1.0, -4.9], [9.4, 4.0, -6.3], [9.2, 6.5, -3.4], [11.9, 5.3, -1.1], [9.8, 4.7, 2.0], [11.0, 1.7, 4.1], [8.4, -1.0, 4.4], [8.6, -0.9, 8.2], [7.3, 2.6, 8.2], [4.3, 1.9, 6.0], [0.8, 1.3, 7.3], [-1.7, 0.6, 4.4], [-5.4, 1.2, 4.9], [-8.3, 0.1, 2.7], [-12.0, 0.1, 3.6], [-11.0, 0.9, 7.1], [-8.9, -2.2, 7.6], [-5.1, -2.1, 8.1], [-3.6, -4.5, 5.5], [-1.4, -7.4, 6.8], [1.8, -8.3, 5.0], [1.1, -12.0, 4.3], [-2.3, -11.6, 2.8], [-2.9, -10.8, -1.0], [-4.8, -7.9, -2.4], [-7.5, -10.4, -3.5], [-8.0, -11.4, 0.2], [-9.4, -7.9, 0.7], [-11.4, -7.7, -2.5], [-9.3, -4.7, -3.8], [-10.4, -4.2, -7.5], [-8.8, -2.2, -10.3], [-8.5, 1.6, -9.6], [-9.0, 1.2, -5.9], [-7.2, 3.8, -3.6], [-5.3, 2.6, -0.5], [-4.3, 5.1, 2.1], [-0.6, 5.1, 3.3], [0.0, 6.4, 6.9], [3.7, 6.5, 8.0], [4.7, 5.2, 11.4], [8.2, 6.5, 12.2], [10.4, 4.8, 14.7], [11.4, 7.5, 17.2], [9.9, 10.8, 18.4]]};
 // Run a picture once, when at least half of it can be seen.
 const whenSeen = (el, go) => new IntersectionObserver(([e], o) => {
   if (e.isIntersecting) { o.disconnect(); go(); }
@@ -621,7 +670,6 @@ whenSeen(c, () => { seen = true; solve(); });
 
 // Protein: backbone and distance map.
 {
-const protein = {"names": ["Met", "Gln", "Ile", "Phe", "Val", "Lys", "Thr", "Leu", "Thr", "Gly", "Lys", "Thr", "Ile", "Thr", "Leu", "Glu", "Val", "Glu", "Pro", "Ser", "Asp", "Thr", "Ile", "Glu", "Asn", "Val", "Lys", "Ala", "Lys", "Ile", "Gln", "Asp", "Lys", "Glu", "Gly", "Ile", "Pro", "Pro", "Asp", "Gln", "Gln", "Arg", "Leu", "Ile", "Phe", "Ala", "Gly", "Lys", "Gln", "Leu", "Glu", "Asp", "Gly", "Arg", "Thr", "Leu", "Ser", "Asp", "Tyr", "Asn", "Ile", "Gln", "Lys", "Glu", "Ser", "Thr", "Leu", "His", "Leu", "Val", "Leu", "Arg", "Leu", "Arg", "Gly", "Gly"], "source": "RCSB PDB entry 1UBQ, alpha carbons, centred", "xyz": [[-4.2, -3.6, -12.7], [-3.6, 0.0, -11.6], [-4.2, 1.0, -8.0], [-3.7, 4.4, -6.3], [-1.8, 5.0, -3.0], [-2.8, 8.3, -1.4], [-0.2, 9.6, 1.1], [-0.8, 12.2, 4.0], [1.0, 14.9, 2.0], [-1.5, 15.0, -0.8], [0.7, 13.0, -3.2], [-0.9, 10.0, -4.9], [1.3, 7.3, -6.3], [0.1, 4.9, -9.0], [1.2, 1.3, -8.9], [0.8, -1.7, -11.2], [-0.2, -4.8, -9.3], [-2.0, -8.1, -9.5], [-4.6, -9.2, -7.0], [-2.4, -12.2, -6.3], [0.4, -9.9, -5.0], [1.0, -9.9, -1.2], [0.8, -6.8, 0.9], [4.6, -7.3, 1.6], [5.1, -7.1, -2.2], [3.1, -3.9, -2.5], [5.2, -2.3, 0.2], [8.4, -3.2, -1.6], [7.0, -1.6, -4.8], [6.3, 1.6, -2.9], [9.8, 1.5, -1.4], [11.3, 1.0, -4.9], [9.4, 4.0, -6.3], [9.2, 6.5, -3.4], [11.9, 5.3, -1.1], [9.8, 4.7, 2.0], [11.0, 1.7, 4.1], [8.4, -1.0, 4.4], [8.6, -0.9, 8.2], [7.3, 2.6, 8.2], [4.3, 1.9, 6.0], [0.8, 1.3, 7.3], [-1.7, 0.6, 4.4], [-5.4, 1.2, 4.9], [-8.3, 0.1, 2.7], [-12.0, 0.1, 3.6], [-11.0, 0.9, 7.1], [-8.9, -2.2, 7.6], [-5.1, -2.1, 8.1], [-3.6, -4.5, 5.5], [-1.4, -7.4, 6.8], [1.8, -8.3, 5.0], [1.1, -12.0, 4.3], [-2.3, -11.6, 2.8], [-2.9, -10.8, -1.0], [-4.8, -7.9, -2.4], [-7.5, -10.4, -3.5], [-8.0, -11.4, 0.2], [-9.4, -7.9, 0.7], [-11.4, -7.7, -2.5], [-9.3, -4.7, -3.8], [-10.4, -4.2, -7.5], [-8.8, -2.2, -10.3], [-8.5, 1.6, -9.6], [-9.0, 1.2, -5.9], [-7.2, 3.8, -3.6], [-5.3, 2.6, -0.5], [-4.3, 5.1, 2.1], [-0.6, 5.1, 3.3], [0.0, 6.4, 6.9], [3.7, 6.5, 8.0], [4.7, 5.2, 11.4], [8.2, 6.5, 12.2], [10.4, 4.8, 14.7], [11.4, 7.5, 17.2], [9.9, 10.8, 18.4]]};
 const P = protein.xyz, N = P.length, names = protein.names;
 const scale = [[253,231,37],[94,201,98],[33,145,140],[59,82,139],[68,1,84]];
 const viridis = t => {
@@ -1057,6 +1105,240 @@ box.querySelector('button').addEventListener('click', () => { at = (at + 1) % sp
 redraws.push(draw);
 show(false);
 whenSeen(box, () => show(true));
+}
+
+// Radio: symbols arrive one by one; the likelihood of each pattern decides the guess.
+{
+const box = document.getElementById('radio'), c = box.querySelector('canvas'), bars = box.querySelectorAll('dd i'), say = box.querySelector('.reading');
+const names = ['BPSK', 'QPSK', '8-PSK', '16-QAM'], ring = (n, turn) => Array.from({ length: n }, (_, i) => [Math.cos(turn + 2 * Math.PI * i / n), Math.sin(turn + 2 * Math.PI * i / n)]);
+const patterns = [ring(2, 0), ring(4, Math.PI / 4), ring(8, 0), [-3, -1, 1, 3].flatMap(a => [-3, -1, 1, 3].map(b => [a / Math.sqrt(10), b / Math.sqrt(10)]))];
+let W = 0, H = 0, kind = 1, noise = .2, points = [], score = [0, 0, 0, 0], timer = 0;
+const g = fit(c, (w, h) => { W = w; H = h; draw(); });
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+function draw() {
+  if (!W) return;
+  const X = v => W / 2 + v * W / 3.8, Y = v => H / 2 - v * H / 3.8;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = tone('line'); g.lineWidth = 1; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  g.fillStyle = tone('ink'); g.globalAlpha = .75;
+  for (const [x, y] of points) { g.beginPath(); g.arc(X(x), Y(y), 2, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+}
+function hear() {
+  const p = patterns[kind], [a, b] = p[Math.floor(Math.random() * p.length)], x = a + noise * gauss(), y = b + noise * gauss();
+  points.push([x, y]);
+  score = score.map((s, k) => s + Math.log(patterns[k].reduce((q, [u, v]) => q + Math.exp(-((x - u) ** 2 + (y - v) ** 2) / (2 * noise ** 2)), 1e-300) / patterns[k].length));
+}
+function show(done) {
+  const top = Math.max(...score), odds = score.map(s => Math.exp(s - top)), all = odds.reduce((a, b) => a + b);
+  bars.forEach((b, k) => { b.style.width = 100 * odds[k] / all + '%'; });
+  const guess = names[score.indexOf(top)];
+  say.setAttribute('aria-busy', !done);
+  say.textContent = done ? (guess === names[kind] ? `Recognised as ${guess}, which is right` : `Taken for ${guess}, but it was ${names[kind]}`) : `${points.length} points received`;
+  draw();
+}
+function start(run) {
+  clearTimeout(timer);
+  points = []; score = [0, 0, 0, 0];
+  if (still || !run) { while (points.length < 240) hear(); return show(true); }
+  timer = setTimeout(function step() {
+    for (let k = 0; k < (points.length < 24 ? 1 : 6); k++) hear();
+    const done = points.length >= 240; show(done);
+    if (!done) timer = setTimeout(step, points.length < 24 ? 110 : 50);
+  }, 300);
+}
+box.querySelector('button').addEventListener('click', () => { kind = (kind + 1 + Math.floor(Math.random() * 3)) % 4; noise = .14 + .2 * Math.random(); start(true); });
+redraws.push(draw);
+start(false);
+whenSeen(box, () => start(true));
+}
+
+// Detection: overlapping guesses are cut to one box per object (non-maximum suppression).
+{
+const box = document.getElementById('detect'), c = box.querySelector('canvas'), say = box.querySelector('.reading');
+let W = 0, H = 0, things = [], boxes = [], timer = 0, seen = false;
+const g = fit(c, (w, h) => { const was = W; W = w; H = h; if (was !== w) fresh(); else draw(); });
+function overlap(a, b) {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return w > 0 && h > 0 ? w * h / (a.w * a.h + b.w * b.h - w * h) : 0;
+}
+function draw() {
+  if (!W) return;
+  g.clearRect(0, 0, W, H); g.fillStyle = tone('past');
+  for (const { x, y, w, h, kind } of things) {
+    g.beginPath();
+    if (kind === 0) g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 7);
+    if (kind === 1) g.rect(x, y, w, h);
+    if (kind === 2) { g.moveTo(x + w / 2, y); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); }
+    g.fill();
+  }
+  g.strokeStyle = tone('ink');
+  for (const b of boxes) if (b.state !== 'gone') {
+    g.globalAlpha = b.state === 'best' ? 1 : .5; g.lineWidth = b.state === 'best' ? 3 : 1;
+    g.strokeRect(b.x, b.y, b.w, b.h);
+  }
+  g.globalAlpha = 1;
+}
+// Keep the best open guess and drop those that cover the same object.
+function step() {
+  const open = boxes.filter(b => !b.state);
+  if (!open.length) return false;
+  const best = open.reduce((a, b) => b.sure > a.sure ? b : a);
+  best.state = 'best';
+  for (const b of open) if (b !== best && overlap(b, best) > .3) b.state = 'gone';
+  return boxes.some(b => !b.state);
+}
+function report(done) {
+  const kept = boxes.filter(b => b.state === 'best').length;
+  say.setAttribute('aria-busy', !done);
+  say.textContent = done ? `${boxes.length} guesses cut to ${kept} objects` : `${boxes.length} guesses`;
+}
+function fresh() {
+  clearTimeout(timer);
+  const want = W < 600 ? 4 : 6;
+  things = [];
+  for (let tries = 0; things.length < want && tries < 4000; tries++) {
+    const w = 38 + 34 * Math.random(), h = 38 + 34 * Math.random(), n = { x: 24 + Math.random() * (W - w - 48), y: 24 + Math.random() * (H - h - 48), w, h, kind: things.length % 3 };
+    if (things.every(o => n.x > o.x + o.w + 34 || o.x > n.x + n.w + 34 || n.y > o.y + o.h + 34 || o.y > n.y + n.h + 34)) things.push(n);
+  }
+  boxes = things.flatMap(o => {
+    const near = [], many = 4 + Math.floor(4 * Math.random()), off = k => (Math.random() - .5) * k * .4;
+    while (near.length < many) {
+      const b = { x: o.x + off(o.w), y: o.y + off(o.h), w: o.w * (1 + off(1)), h: o.h * (1 + off(1)) };
+      b.sure = overlap(b, o);
+      if (near.every(a => overlap(a, b) > .32)) near.push(b);  // so each object ends with exactly one box
+    }
+    return near;
+  });
+  if (still || !seen) { if (still) { while (step()); } draw(); return report(still); }
+  draw(); report(false);
+  timer = setTimeout(function next() { const more = step(); draw(); report(!more); if (more) timer = setTimeout(next, 450); }, 1400);
+}
+box.querySelector('button').addEventListener('click', fresh);
+redraws.push(draw);
+whenSeen(c, () => { seen = true; fresh(); });
+}
+
+// Chain: every bend and twist goes from straight to its measured value.
+{
+const box = document.getElementById('chain'), c = box.querySelector('canvas'), say = box.querySelector('.reading'), P = protein.xyz, N = P.length;
+const sub = (a, b) => a.map((v, k) => v - b[k]), dot = (a, b) => a.reduce((s, v, k) => s + v * b[k], 0), size = a => Math.sqrt(dot(a, a)), unit = a => a.map(v => v / size(a));
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const steps = P.slice(1).map((p, i) => sub(p, P[i])), bend = [], twist = [];
+for (let i = 1; i < N - 1; i++) bend[i + 1] = Math.acos(-dot(unit(steps[i - 1]), unit(steps[i])));
+for (let i = 2; i < N - 1; i++) {
+  const n1 = cross(steps[i - 2], steps[i - 1]), n2 = cross(steps[i - 1], steps[i]);
+  twist[i + 1] = Math.atan2(dot(cross(n1, n2), unit(steps[i - 1])), dot(n1, n2));
+}
+function shape(t) {
+  const flat = 2.3, q = [[0, 0, 0], [size(steps[0]), 0, 0]];
+  for (let i = 2; i < N; i++) {
+    const b = flat + (bend[i] - flat) * t, w = i > 2 ? Math.PI + (twist[i] < 0 ? twist[i] + Math.PI : twist[i] - Math.PI) * t : 0;
+    const u = unit(sub(q[i - 1], q[i - 2])), n = i > 2 ? unit(cross(sub(q[i - 2], q[i - 3]), u)) : [0, 0, 1], m = cross(n, u), L = size(steps[i - 1]);
+    q.push(q[i - 1].map((v, k) => v + L * (-Math.cos(b) * u[k] + Math.sin(b) * (Math.cos(w) * m[k] + Math.sin(w) * n[k]))));
+  }
+  const mid = [0, 1, 2].map(k => q.reduce((s, p) => s + p[k], 0) / N);
+  return q.map(p => sub(p, mid));
+}
+let W = 0, H = 0, at = 1, yaw = .4, frame = 0;
+const g = fit(c, (w, h) => { W = w; H = h; draw(); });
+const colors = [[253,231,37],[122,209,81],[53,183,151],[98,160,214],[176,140,226]];
+function draw() {
+  if (!W) return;
+  const q = shape(at), cy = Math.cos(yaw), sy = Math.sin(yaw);
+  // Lay the longest direction across the picture while the chain is still open.
+  let axis = unit(sub(q[N - 1], q[0])); const side = unit(cross(Math.abs(axis[2]) < .9 ? [0, 0, 1] : [0, 1, 0], axis)), deep = cross(axis, side);
+  const p = q.map(v => { const x = dot(v, axis), y = dot(v, side), z = dot(v, deep); return [x, y * cy - z * sy, y * sy + z * cy]; });
+  const k = Math.min((W - 40) / 2 / Math.max(...p.map(v => Math.abs(v[0]))), (H - 40) / 2 / Math.max(...p.map(v => Math.abs(v[1]))), 7);
+  const s = p.map(v => [W / 2 + v[0] * k, H / 2 - v[1] * k, v[2]]), wide = Math.max(3, Math.min(9, k * 1.4)), edge = tone('panel');
+  g.clearRect(0, 0, W, H);
+  [...Array(N - 1).keys()].sort((a, b) => s[a][2] - s[b][2]).forEach(i => {
+    const u = i / (N - 1) * 3.999, j = Math.floor(u), from = i ? [(s[i - 1][0] + s[i][0]) / 2, (s[i - 1][1] + s[i][1]) / 2] : s[0], to = i < N - 2 ? [(s[i][0] + s[i + 1][0]) / 2, (s[i][1] + s[i + 1][1]) / 2] : s[N - 1];
+    g.beginPath(); g.moveTo(...from); g.quadraticCurveTo(s[i][0], s[i][1], ...to);
+    g.lineCap = 'butt'; g.strokeStyle = edge; g.lineWidth = wide + 3; g.stroke();
+    g.lineCap = 'round'; g.strokeStyle = 'rgb(' + colors[j].map((v, n) => Math.round(v + (colors[j + 1][n] - v) * (u - j))) + ')'; g.lineWidth = wide; g.stroke();
+  });
+}
+function run() {
+  cancelAnimationFrame(frame);
+  if (still) { at = 1; say.textContent = 'Folded: ubiquitin'; return draw(); }
+  let begin = 0; at = 0; say.textContent = 'A chain of 76 amino acids';
+  frame = requestAnimationFrame(function step(now) {
+    begin ||= now;
+    const t = Math.min(1, Math.max(0, (now - begin - 900) / 5000));
+    at = t * t * (3 - 2 * t); yaw = .4 + (now - begin) / 4500; draw();
+    if (t < 1) { frame = requestAnimationFrame(step); return; }
+    say.textContent = 'Folded: ubiquitin';
+  });
+}
+box.querySelector('button').addEventListener('click', run);
+redraws.push(draw);
+if (still) run(); else { at = 0; whenSeen(c, run); }
+}
+
+// Learning: a network with one hidden layer of ten, trained with Adam on every point at once.
+{
+const box = document.getElementById('learn'), c = box.querySelector('canvas'), say = box.querySelector('.reading');
+const K = 10, SIZE = 4 * K + 1, LAST = 500, shade = document.createElement('canvas');
+shade.width = 64; shade.height = 32;
+let W = 0, H = 0, data = [], w = [], m = [], v = [], n = 0, end = LAST, frame = 0, seen = false;
+const g = fit(c, (a, b) => { W = a; H = b; if (!data.length) fresh(); else draw(); });
+function guess(x, y, hidden) {
+  let s = w[4 * K];
+  for (let k = 0; k < K; k++) { const h = Math.tanh(w[k] * x + w[K + k] * y + w[2 * K + k]); if (hidden) hidden[k] = h; s += w[3 * K + k] * h; }
+  return 1 / (1 + Math.exp(-s));
+}
+function train() {
+  const d = Array(SIZE).fill(0), h = [];
+  for (const [x, y, label] of data) {
+    const e = (guess(x, y, h) - label) / data.length;
+    d[4 * K] += e;
+    for (let k = 0; k < K; k++) { const b = e * w[3 * K + k] * (1 - h[k] ** 2); d[k] += b * x; d[K + k] += b * y; d[2 * K + k] += b; d[3 * K + k] += e * h[k]; }
+  }
+  n++;
+  for (let i = 0; i < SIZE; i++) {
+    m[i] = .9 * m[i] + .1 * d[i]; v[i] = .99 * v[i] + .01 * d[i] ** 2;
+    w[i] -= .05 * (m[i] / (1 - .9 ** n)) / (Math.sqrt(v[i] / (1 - .99 ** n)) + 1e-8);
+  }
+}
+function draw() {
+  if (!W) return;
+  const s = shade.getContext('2d'), X = x => W / 2 + x * W / 4.4, Y = y => H / 2 - y * H / 3;
+  s.clearRect(0, 0, 64, 32); s.fillStyle = tone('ink');
+  for (let i = 0; i < 64; i++) for (let j = 0; j < 32; j++) { s.globalAlpha = .3 * guess(((i + .5) / 64 - .5) * 4.4, (.5 - (j + .5) / 32) * 3); s.fillRect(i, j, 1, 1); }
+  g.clearRect(0, 0, W, H); g.drawImage(shade, 0, 0, W, H);
+  for (const [x, y, label] of data) { g.beginPath(); g.arc(X(x), Y(y), 4.5, 0, 7); g.fillStyle = tone(label ? 'ink' : 'panel'); g.fill(); g.lineWidth = 1.75; g.strokeStyle = tone('ink'); g.stroke(); }
+}
+function report() {
+  const right = data.filter(([x, y, label]) => (guess(x, y) > .5) === !!label).length;
+  say.setAttribute('aria-busy', n < end);
+  say.textContent = `${Math.round(100 * right / data.length)}% of the points on the right side${n < end ? ', still learning' : ''}`;
+}
+function go() {
+  cancelAnimationFrame(frame);
+  if (still) { while (n < end) train(); draw(); return report(); }
+  if (!seen) { draw(); return; }
+  (function step() { for (let k = 0; k < 2 && n < end; k++) train(); draw(); report(); if (n < end) frame = requestAnimationFrame(step); })();
+}
+function fresh() {
+  const kind = Math.floor(Math.random() * 3), wobble = () => (Math.random() - .5) * .42;
+  data = Array.from({ length: 90 }, (_, i) => {
+    const label = i % 2, a = Math.random() * Math.PI;
+    if (kind === 0) return [(label ? Math.cos(a) - .5 : .5 - Math.cos(a)) * 1.1 + wobble(), (label ? Math.sin(a) - .25 : .25 - Math.sin(a)) * 1.1 + wobble(), label];
+    if (kind === 1) { const r = label ? .5 * Math.random() : 1.1; return [Math.cos(2 * a) * r + wobble(), Math.sin(2 * a) * r + wobble(), label]; }
+    const x = Math.random() * 3.4 - 1.7; return [x, .55 * Math.sin(2.4 * x) + (label ? .55 : -.55) + wobble(), label];
+  });
+  w = Array.from({ length: SIZE }, () => (Math.random() - .5) * 2); m = Array(SIZE).fill(0); v = Array(SIZE).fill(0);
+  n = 0; end = LAST; go();
+}
+c.addEventListener('click', e => {
+  const b = c.getBoundingClientRect();
+  data.push([((e.clientX - b.left) / b.width - .5) * 4.4, (.5 - (e.clientY - b.top) / b.height) * 3, 1]);
+  end = n + 250; go();
+});
+box.querySelector('button').addEventListener('click', fresh);
+redraws.push(draw);
+whenSeen(c, () => { seen = true; go(); });
 }
 
 
